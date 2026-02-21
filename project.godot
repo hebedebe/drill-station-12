@@ -8,16 +8,24 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Drill station 12"
 run/main_scene="uid://bne34n2s22p2g"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://dy1jgrlql6m7l"
 
 [autoload]
 
-Shaker="*res://addons/shaker/src/Shaker.gd"
+Shaker="*uid://tooh2cbu7vs5"
 
 [display]
 

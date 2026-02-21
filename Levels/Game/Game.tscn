@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=3 uid="uid://bne34n2s22p2g"]
+[gd_scene format=3 uid="uid://bne34n2s22p2g"]
 
 [ext_resource type="PackedScene" uid="uid://bgdauqlwxaan0" path="res://Systems/Gamestate/gamestate.tscn" id="1_1t40k"]
 [ext_resource type="PackedScene" uid="uid://c6m241htjqbtq" path="res://Systems/Random Ambience/random_ambience.tscn" id="1_2eydq"]
@@ -215,82 +215,82 @@ albedo_texture_force_srgb = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_fm2wn"]
 
-[node name="Game" type="Node3D"]
+[node name="Game" type="Node3D" unique_id=1353613447]
 
-[node name="Gamestate" parent="." instance=ExtResource("1_1t40k")]
+[node name="Gamestate" parent="." unique_id=998845115 instance=ExtResource("1_1t40k")]
 
-[node name="PowerManager" type="Node" parent="Gamestate" groups=["PowerManager"]]
+[node name="PowerManager" type="Node" parent="Gamestate" unique_id=1649204024 groups=["PowerManager"]]
 script = ExtResource("2_rx7fb")
 
-[node name="PowerUp" type="AudioStreamPlayer" parent="Gamestate/PowerManager"]
+[node name="PowerUp" type="AudioStreamPlayer" parent="Gamestate/PowerManager" unique_id=1959004116]
 bus = &"Inside"
 
-[node name="PowerOff" type="AudioStreamPlayer" parent="Gamestate/PowerManager"]
+[node name="PowerOff" type="AudioStreamPlayer" parent="Gamestate/PowerManager" unique_id=651698471]
 stream = ExtResource("2_icwx8")
 volume_db = -5.229
 pitch_scale = 0.8
 bus = &"Inside"
 
-[node name="PowerAmbient" type="AudioStreamPlayer" parent="Gamestate/PowerManager"]
+[node name="PowerAmbient" type="AudioStreamPlayer" parent="Gamestate/PowerManager" unique_id=1239605176]
 stream = ExtResource("2_85ksa")
 volume_db = -6.972
 pitch_scale = 0.93
 bus = &"Inside"
 
-[node name="DrillManager" type="Node" parent="Gamestate" groups=["DrillManager", "needs_power"]]
+[node name="DrillManager" type="Node" parent="Gamestate" unique_id=1029622363 groups=["DrillManager", "needs_power"]]
 script = ExtResource("6_xmwdf")
 
-[node name="DrillSound" type="AudioStreamPlayer3D" parent="Gamestate/DrillManager"]
+[node name="DrillSound" type="AudioStreamPlayer3D" parent="Gamestate/DrillManager" unique_id=128011400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.64162, 0, -4.87487)
 stream = ExtResource("4_4hre3")
 volume_db = -20.347
 bus = &"Outside"
 
-[node name="SensorsManager" type="Node" parent="Gamestate" groups=["InstrumentsManager"]]
+[node name="SensorsManager" type="Node" parent="Gamestate" unique_id=622847811 groups=["InstrumentsManager"]]
 script = ExtResource("7_6klxa")
 target_frequency = 4
 target_amplitude = 12
 
-[node name="OrderManager" type="Node" parent="Gamestate" groups=["OrderManager"]]
+[node name="OrderManager" type="Node" parent="Gamestate" unique_id=963888183 groups=["OrderManager"]]
 script = ExtResource("8_w534x")
 current_orders = Array[ExtResource("9_shjad")]([ExtResource("10_ubfli"), ExtResource("11_ubfli")])
 
-[node name="Orders Complete" type="AudioStreamPlayer" parent="Gamestate/OrderManager"]
+[node name="Orders Complete" type="AudioStreamPlayer" parent="Gamestate/OrderManager" unique_id=730644707]
 stream = ExtResource("16_i6byu")
 bus = &"Inside"
 
-[node name="MonsterManager" type="Node" parent="Gamestate" groups=["MonsterManager"]]
+[node name="MonsterManager" type="Node" parent="Gamestate" unique_id=12420641 groups=["MonsterManager"]]
 
-[node name="Environment" type="Node3D" parent="."]
+[node name="Environment" type="Node3D" parent="." unique_id=629335210]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=951852924]
 environment = SubResource("Environment_dygi0")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1063664490]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
 light_energy = 0.0
 shadow_enabled = true
 
-[node name="Random Ambience" parent="Environment" instance=ExtResource("1_2eydq")]
+[node name="Random Ambience" parent="Environment" unique_id=1370975986 instance=ExtResource("1_2eydq")]
 sounds = Array[AudioStream]([ExtResource("9_w317b")])
 
-[node name="Cave Ambience" type="AudioStreamPlayer" parent="Environment"]
+[node name="Cave Ambience" type="AudioStreamPlayer" parent="Environment" unique_id=1588777441]
 stream = ExtResource("11_sgksr")
 volume_db = -15.687
 autoplay = true
 bus = &"Outside"
 
-[node name="Outside" type="Node3D" parent="."]
+[node name="Outside" type="Node3D" parent="." unique_id=722809923]
 transform = Transform3D(1.91069e-15, -4.37113e-08, -1, -1, -4.37113e-08, -4.56524e-21, -4.37113e-08, 1, -4.37113e-08, -0.662891, 0.028496, -2.27599)
 
-[node name="Monsters" type="Node3D" parent="Outside"]
+[node name="Monsters" type="Node3D" parent="Outside" unique_id=1649426807]
 
-[node name="Nightman" type="Node3D" parent="Outside/Monsters"]
+[node name="Nightman" type="Node3D" parent="Outside/Monsters" unique_id=1491551207]
 script = ExtResource("17_bxlrs")
 
-[node name="AtWindow" type="Node3D" parent="Outside/Monsters/Nightman"]
+[node name="AtWindow" type="Node3D" parent="Outside/Monsters/Nightman" unique_id=609764009]
 
-[node name="Sprite" type="Sprite3D" parent="Outside/Monsters/Nightman/AtWindow"]
+[node name="Sprite" type="Sprite3D" parent="Outside/Monsters/Nightman/AtWindow" unique_id=1152789000]
 transform = Transform3D(-3.09086e-08, -1, 7.46199e-08, 0.707107, -7.46199e-08, -0.707107, 0.707107, 3.09085e-08, 0.707107, -6.14673e-08, 1.8705, 0.327365)
 visible = false
 modulate = Color(0.796243, 0.796243, 0.796243, 1)
@@ -300,7 +300,7 @@ texture_filter = 0
 render_priority = 1
 texture = ExtResource("17_5qr25")
 
-[node name="Spritebody" type="Sprite3D" parent="Outside/Monsters/Nightman/AtWindow/Sprite"]
+[node name="Spritebody" type="Sprite3D" parent="Outside/Monsters/Nightman/AtWindow/Sprite" unique_id=1023478584]
 transform = Transform3D(1, 5.32907e-15, 0, -8.88178e-15, 1, 1.77636e-15, 0, 1.77636e-15, 1, 0, -0.21174, 0)
 modulate = Color(0.796243, 0.796243, 0.796243, 1)
 pixel_size = 0.4
@@ -308,76 +308,76 @@ billboard = 1
 texture_filter = 0
 texture = SubResource("GradientTexture1D_jc562")
 
-[node name="Breathing" type="AudioStreamPlayer3D" parent="Outside/Monsters/Nightman/AtWindow"]
+[node name="Breathing" type="AudioStreamPlayer3D" parent="Outside/Monsters/Nightman/AtWindow" unique_id=1512881840]
 transform = Transform3D(1, 0, 7.6233e-21, 0, 1, 0, 0, 0, 1, -8.19564e-08, 1.87823, 0.274202)
 stream = ExtResource("18_vlj6p")
 volume_db = -42.544
 bus = &"Outside"
 
-[node name="Stinger" type="AudioStreamPlayer" parent="Outside/Monsters/Nightman"]
+[node name="Stinger" type="AudioStreamPlayer" parent="Outside/Monsters/Nightman" unique_id=1805540137]
 stream = ExtResource("20_js28k")
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Outside/Monsters/Nightman"]
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Outside/Monsters/Nightman" unique_id=1523586144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0447563, 1.77788, 0.217449)
 aabb = AABB(0, 0, 0, 0.2, 0.2, 0.2)
 
-[node name="StateManager" type="Node" parent="Outside/Monsters/Nightman"]
+[node name="StateManager" type="Node" parent="Outside/Monsters/Nightman" unique_id=1588249360]
 script = ExtResource("21_8ur0f")
 self_process = false
 metadata/_custom_type_script = "uid://bgcy4nlt0em0f"
 
-[node name="NotPresent" type="Node" parent="Outside/Monsters/Nightman/StateManager"]
+[node name="NotPresent" type="Node" parent="Outside/Monsters/Nightman/StateManager" unique_id=335386303]
 script = ExtResource("22_34qsv")
 metadata/_custom_type_script = "uid://bsflcwf8kf3yj"
 
-[node name="ReadyToAppear" type="Node" parent="Outside/Monsters/Nightman/StateManager" groups=["needs_power"]]
+[node name="ReadyToAppear" type="Node" parent="Outside/Monsters/Nightman/StateManager" unique_id=468922464 groups=["needs_power"]]
 script = ExtResource("23_rhm5j")
 metadata/_custom_type_script = "uid://bsflcwf8kf3yj"
 
-[node name="PresentAtWindow" type="Node" parent="Outside/Monsters/Nightman/StateManager"]
+[node name="PresentAtWindow" type="Node" parent="Outside/Monsters/Nightman/StateManager" unique_id=492464480]
 script = ExtResource("24_uqnlv")
 metadata/_custom_type_script = "uid://bsflcwf8kf3yj"
 
-[node name="PermanentlyPresent" type="Node" parent="Outside/Monsters/Nightman/StateManager"]
+[node name="PermanentlyPresent" type="Node" parent="Outside/Monsters/Nightman/StateManager" unique_id=1890199207]
 script = ExtResource("25_i4kwa")
 metadata/_custom_type_script = "uid://bsflcwf8kf3yj"
 
-[node name="Jumpscare" type="Node" parent="Outside/Monsters/Nightman/StateManager"]
+[node name="Jumpscare" type="Node" parent="Outside/Monsters/Nightman/StateManager" unique_id=2111935363]
 script = ExtResource("22_8yata")
 metadata/_custom_type_script = "uid://bsflcwf8kf3yj"
 
-[node name="SoundMan" type="Node3D" parent="Outside/Monsters"]
+[node name="SoundMan" type="Node3D" parent="Outside/Monsters" unique_id=1117291417]
 script = ExtResource("27_rhm5j")
 
-[node name="StateManager" type="Node" parent="Outside/Monsters/SoundMan"]
+[node name="StateManager" type="Node" parent="Outside/Monsters/SoundMan" unique_id=941773799]
 script = ExtResource("21_8ur0f")
 metadata/_custom_type_script = "uid://bgcy4nlt0em0f"
 
-[node name="Waiting" type="Node" parent="Outside/Monsters/SoundMan/StateManager"]
+[node name="Waiting" type="Node" parent="Outside/Monsters/SoundMan/StateManager" unique_id=1579021226]
 script = ExtResource("28_5kstf")
 metadata/_custom_type_script = "uid://i873hmolj2hc"
 
-[node name="Moving" type="Node" parent="Outside/Monsters/SoundMan/StateManager"]
+[node name="Moving" type="Node" parent="Outside/Monsters/SoundMan/StateManager" unique_id=1084600816]
 script = ExtResource("29_nlf4j")
 metadata/_custom_type_script = "uid://c1pnjtg55dema"
 
-[node name="EnterView" type="Node" parent="Outside/Monsters/SoundMan/StateManager"]
+[node name="EnterView" type="Node" parent="Outside/Monsters/SoundMan/StateManager" unique_id=1827257926]
 script = ExtResource("30_kyi53")
 metadata/_custom_type_script = "uid://b7kp1e13yaipp"
 
-[node name="Lingering" type="Node" parent="Outside/Monsters/SoundMan/StateManager"]
+[node name="Lingering" type="Node" parent="Outside/Monsters/SoundMan/StateManager" unique_id=158128191]
 script = ExtResource("30_uuik4")
 metadata/_custom_type_script = "uid://dquakkqklmqr8"
 
-[node name="ExitView" type="Node" parent="Outside/Monsters/SoundMan/StateManager"]
+[node name="ExitView" type="Node" parent="Outside/Monsters/SoundMan/StateManager" unique_id=904513530]
 script = ExtResource("32_g6r7p")
 metadata/_custom_type_script = "uid://cfn61ajuqgdrh"
 
-[node name="Jumpscare" type="Node" parent="Outside/Monsters/SoundMan/StateManager"]
+[node name="Jumpscare" type="Node" parent="Outside/Monsters/SoundMan/StateManager" unique_id=81883166]
 script = ExtResource("31_kyi53")
 metadata/_custom_type_script = "uid://btqaothrh8ge0"
 
-[node name="Sprite" type="Sprite3D" parent="Outside/Monsters/SoundMan"]
+[node name="Sprite" type="Sprite3D" parent="Outside/Monsters/SoundMan" unique_id=422897585]
 transform = Transform3D(-3.09086e-08, -1, 7.46199e-08, 0.707107, -7.46199e-08, -0.707107, 0.707107, 3.09085e-08, 0.707107, -5.96046e-08, 1.8705, 0.327365)
 modulate = Color(128.498, 0, 0, 1)
 pixel_size = 0.0004
@@ -385,7 +385,7 @@ billboard = 1
 render_priority = 1
 texture = ExtResource("21_pysbq")
 
-[node name="Spritebody" type="Sprite3D" parent="Outside/Monsters/SoundMan/Sprite"]
+[node name="Spritebody" type="Sprite3D" parent="Outside/Monsters/SoundMan/Sprite" unique_id=44747808]
 transform = Transform3D(1, 1.06581e-14, 0, -1.59872e-14, 1, 1.77636e-15, 0, 0, 1, -0.031489, -0.21174, 0.00376147)
 modulate = Color(0.796243, 0.796243, 0.796243, 1)
 pixel_size = 0.4
@@ -393,29 +393,29 @@ billboard = 1
 texture_filter = 0
 texture = SubResource("GradientTexture1D_jc562")
 
-[node name="Checkpoints" type="Node3D" parent="Outside/Monsters/SoundMan"]
+[node name="Checkpoints" type="Node3D" parent="Outside/Monsters/SoundMan" unique_id=432807230]
 
-[node name="StartCheckpoint" type="Node3D" parent="Outside/Monsters/SoundMan/Checkpoints"]
+[node name="StartCheckpoint" type="Node3D" parent="Outside/Monsters/SoundMan/Checkpoints" unique_id=715109728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.96046e-08, 1.38252, -0.198876)
 
-[node name="MiddleCheckpoint" type="Node3D" parent="Outside/Monsters/SoundMan/Checkpoints"]
+[node name="MiddleCheckpoint" type="Node3D" parent="Outside/Monsters/SoundMan/Checkpoints" unique_id=526996645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.82311e-08, 1.86539, 0.275389)
 
-[node name="EndCheckpoint" type="Node3D" parent="Outside/Monsters/SoundMan/Checkpoints"]
+[node name="EndCheckpoint" type="Node3D" parent="Outside/Monsters/SoundMan/Checkpoints" unique_id=97523460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.17347e-07, 2.68657, 0.975533)
 
-[node name="FootstepsAudio" type="AudioStreamPlayer3D" parent="Outside/Monsters/SoundMan"]
+[node name="FootstepsAudio" type="AudioStreamPlayer3D" parent="Outside/Monsters/SoundMan" unique_id=1177663410]
 stream = ExtResource("35_kyi53")
 max_db = 0.0
 bus = &"Outside"
 
-[node name="Cave" type="MeshInstance3D" parent="Outside"]
+[node name="Cave" type="MeshInstance3D" parent="Outside" unique_id=734051947]
 transform = Transform3D(2.67143e-08, -0.893616, -2.84977e-08, -0.611154, -3.90611e-08, 0.651952, -0.651952, 2.66451e-15, -0.611154, 0.503172, 0.987129, 0.510238)
 material_override = SubResource("ShaderMaterial_kyu6f")
 mesh = ExtResource("29_m72fy")
 skeleton = NodePath("../../Inside/Controls/Middle_Panel/Scanner")
 
-[node name="Cave Spotlight" type="SpotLight3D" parent="Outside/Cave" groups=["needs_power"]]
+[node name="Cave Spotlight" type="SpotLight3D" parent="Outside/Cave" unique_id=1280400831 groups=["needs_power"]]
 transform = Transform3D(0.974348, -0.0919439, 0.205405, 0.0363935, 0.965094, 0.259363, -0.222082, -0.245234, 0.943684, -0.340863, 0.703863, 0.841856)
 light_color = Color(0.999999, 0.665186, 0.517252, 1)
 light_energy = 3.204
@@ -425,7 +425,7 @@ spot_attenuation = 2.0
 script = ExtResource("2_1t40k")
 default_brightness = 3.204
 
-[node name="Cave Ambient 1" type="OmniLight3D" parent="Outside/Cave"]
+[node name="Cave Ambient 1" type="OmniLight3D" parent="Outside/Cave" unique_id=1522267119]
 transform = Transform3D(-1.32918e-07, -1, 3.00023e-08, 0.707107, -1.15202e-07, -0.707107, 0.707107, -7.27727e-08, 0.707107, -0.622617, 0.550304, 0.710292)
 light_color = Color(1, 0, 0, 1)
 light_volumetric_fog_energy = 0.0
@@ -433,7 +433,7 @@ light_bake_mode = 1
 omni_range = 1.513
 omni_attenuation = 0.0
 
-[node name="Cave Ambient 2" type="OmniLight3D" parent="Outside/Cave"]
+[node name="Cave Ambient 2" type="OmniLight3D" parent="Outside/Cave" unique_id=1680232353]
 transform = Transform3D(-2.45087e-07, -1, 3.70427e-08, 0.707107, -1.99496e-07, -0.707107, 0.707107, -1.4711e-07, 0.707107, -1.84529, -3.41374, -8.28383)
 light_color = Color(1, 0, 0, 1)
 light_energy = 2.0
@@ -442,46 +442,46 @@ light_bake_mode = 1
 omni_range = 10.772
 omni_attenuation = 2.0
 
-[node name="Drill" type="Node3D" parent="Outside"]
+[node name="Drill" type="Node3D" parent="Outside" unique_id=604895739]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Outside/Drill"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Outside/Drill" unique_id=1904456775]
 transform = Transform3D(2.32315e-08, 1.67025, -7.30088e-08, -1.67025, 2.32315e-08, 7.30088e-08, 7.30088e-08, 7.30089e-08, 1.67025, -1.71956, -3.27676, 6.87103)
 mesh = SubResource("CylinderMesh_w534x")
 skeleton = NodePath("../..")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Outside/Drill"]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Outside/Drill" unique_id=356239482]
 transform = Transform3D(2.32315e-08, 1.67025, -7.30088e-08, -1.67025, 2.32315e-08, 7.30088e-08, 7.30088e-08, 7.30089e-08, 1.67025, -1.71956, -3.27676, 6.87103)
 material_override = ExtResource("16_kyu6f")
 mesh = SubResource("CylinderMesh_w534x")
 skeleton = NodePath("../..")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Outside/Drill"]
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Outside/Drill" unique_id=46262216]
 transform = Transform3D(2.32315e-08, 1.67025, -7.30088e-08, -1.67025, 2.32315e-08, 7.30088e-08, 7.30088e-08, 7.30089e-08, 1.67025, -0.475103, -3.27676, 6.87103)
 material_override = ExtResource("21_w317b")
 mesh = SubResource("CylinderMesh_uj2ha")
 skeleton = NodePath("../..")
 
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="Outside/Drill"]
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Outside/Drill" unique_id=647325029]
 transform = Transform3D(2.32315e-08, 1.67025, -7.30088e-08, -1.67025, 2.32315e-08, 7.30088e-08, 7.30088e-08, 7.30089e-08, 1.67025, -1.54906, -3.27676, 6.87103)
 material_override = ExtResource("21_w317b")
 mesh = SubResource("CylinderMesh_uj2ha")
 skeleton = NodePath("../..")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Outside/Drill"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Outside/Drill" unique_id=1081121035]
 transform = Transform3D(1.54687e-08, 1.11214, -4.86131e-08, -1.11214, 1.54687e-08, 4.86131e-08, 4.86131e-08, 4.86131e-08, 1.11214, -0.439517, -3.27676, 6.87103)
 material_override = ExtResource("16_kyu6f")
 mesh = SubResource("CylinderMesh_shjad")
 skeleton = NodePath("../..")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Outside/Drill"]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Outside/Drill" unique_id=1694932979]
 transform = Transform3D(1.16843e-08, 3.00568, -3.67198e-08, -0.840054, 4.18059e-08, 3.67198e-08, 3.67198e-08, 1.31382e-07, 0.840053, 2.16426, -3.27676, 6.87103)
 material_override = ExtResource("10_4hre3")
 mesh = SubResource("CylinderMesh_ubfli")
 skeleton = NodePath("../..")
 
-[node name="Inside" type="Node3D" parent="."]
+[node name="Inside" type="Node3D" parent="." unique_id=706223362]
 
-[node name="Main Light" type="OmniLight3D" parent="Inside" groups=["Lights"]]
+[node name="Main Light" type="OmniLight3D" parent="Inside" unique_id=1557350882 groups=["Lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.308527, 0.223)
 light_color = Color(1, 0.861857, 0.691205, 1)
 light_energy = 0.15
@@ -497,22 +497,22 @@ flicker_freq_cos = 0.01
 flicker_amp_sin = 0.002
 flicker_amp_cos = 0.005
 
-[node name="Player" parent="Inside" instance=ExtResource("1_cn7tl")]
+[node name="Player" parent="Inside" unique_id=1580946506 instance=ExtResource("1_cn7tl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.301121)
 
-[node name="Controls" type="Node3D" parent="Inside"]
+[node name="Controls" type="Node3D" parent="Inside" unique_id=996021899]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.2071, 0, 0.507104)
 
-[node name="Left_Panel" type="Node3D" parent="Inside/Controls"]
+[node name="Left_Panel" type="Node3D" parent="Inside/Controls" unique_id=1582261179]
 
-[node name="Power" type="Node3D" parent="Inside/Controls/Left_Panel"]
+[node name="Power" type="Node3D" parent="Inside/Controls/Left_Panel" unique_id=1640893134]
 
-[node name="Power_Lever" parent="Inside/Controls/Left_Panel/Power" instance=ExtResource("4_85ksa")]
+[node name="Power_Lever" parent="Inside/Controls/Left_Panel/Power" unique_id=1060636746 instance=ExtResource("4_85ksa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.373843, -0.0441637, -0.000971556)
 start_active = true
 can_lock = true
 
-[node name="POWER" type="Label3D" parent="Inside/Controls/Left_Panel/Power"]
+[node name="POWER" type="Label3D" parent="Inside/Controls/Left_Panel/Power" unique_id=1197636564]
 transform = Transform3D(0.435468, 0, 4.03392e-08, 0, 0.627263, 0, -2.59559e-08, 0, 0.67678, 0.373905, 0.220151, 0.00366497)
 shaded = true
 texture_filter = 0
@@ -521,36 +521,36 @@ text = "POWER"
 font = ExtResource("5_4hre3")
 outline_size = 2
 
-[node name="Backing" type="MeshInstance3D" parent="Inside/Controls/Left_Panel/Power"]
+[node name="Backing" type="MeshInstance3D" parent="Inside/Controls/Left_Panel/Power" unique_id=943736897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.371035, 0.00634129, -0.00171244)
 material_override = SubResource("StandardMaterial3D_w317b")
 mesh = SubResource("BoxMesh_hlu4w")
 skeleton = NodePath("../../..")
 
-[node name="Backing2" type="MeshInstance3D" parent="Inside/Controls/Left_Panel/Power/Backing"]
+[node name="Backing2" type="MeshInstance3D" parent="Inside/Controls/Left_Panel/Power/Backing" unique_id=1119080179]
 transform = Transform3D(1, 0, 0, 0, 0.101799, 0, 0, 0, 1, 0, -0.238164, 0.00280535)
 material_override = SubResource("StandardMaterial3D_kr4le")
 mesh = SubResource("BoxMesh_hlu4w")
 skeleton = NodePath("../../../..")
 
-[node name="Indicator" parent="Inside/Controls/Left_Panel/Power" instance=ExtResource("19_6klxa")]
+[node name="Indicator" parent="Inside/Controls/Left_Panel/Power" unique_id=1702825407 instance=ExtResource("19_6klxa")]
 transform = Transform3D(0, 0, -0.999999, -1, -4.37114e-08, 0, -4.37114e-08, 0.999999, 0, 0.370465, -0.0437755, 0.0090456)
 colour = Color(0, 0.638955, 1.34766e-06, 1)
 
-[node name="Middle_Panel" type="Node3D" parent="Inside/Controls"]
+[node name="Middle_Panel" type="Node3D" parent="Inside/Controls" unique_id=2051279511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.21573, 0, 1.20787)
 
-[node name="DrillControls" type="Node3D" parent="Inside/Controls/Middle_Panel"]
+[node name="DrillControls" type="Node3D" parent="Inside/Controls/Middle_Panel" unique_id=718104923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025006, 0.0476943)
 
-[node name="Sector" type="Node3D" parent="Inside/Controls/Middle_Panel/DrillControls"]
+[node name="Sector" type="Node3D" parent="Inside/Controls/Middle_Panel/DrillControls" unique_id=918338784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0957105, -0.355644)
 
-[node name="DialDisplay" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
+[node name="DialDisplay" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" unique_id=967932995 node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.0125978, 0.00232582, 0.0713832)
 target_dial = NodePath("../Y_Slider")
 
-[node name="Y" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/DialDisplay"]
+[node name="Y" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/DialDisplay" unique_id=1544366607]
 transform = Transform3D(0.217718, 0, 5.3777e-09, 0, 0.313608, 0, -3.46024e-09, 0, 0.338365, -0.0500246, -0.000476062, -0.000911772)
 shaded = true
 texture_filter = 0
@@ -561,11 +561,11 @@ font = ExtResource("5_4hre3")
 font_size = 24
 outline_size = 2
 
-[node name="DialDisplay2" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
+[node name="DialDisplay2" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" unique_id=1066776850 node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.0125978, 0.00121199, -0.0362286)
 target_dial = NodePath("../X_Slider")
 
-[node name="X" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/DialDisplay2"]
+[node name="X" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/DialDisplay2" unique_id=1203722780]
 transform = Transform3D(0.217718, 0, 5.3777e-09, 0, 0.313608, 0, -3.46024e-09, 0, 0.338365, -0.0527064, -0.000979811, -0.000911772)
 shaded = true
 texture_filter = 0
@@ -576,29 +576,29 @@ font = ExtResource("5_4hre3")
 font_size = 24
 outline_size = 2
 
-[node name="X_Slider" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" instance=ExtResource("25_jyn32")]
+[node name="X_Slider" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" unique_id=1324203657 instance=ExtResource("25_jyn32")]
 transform = Transform3D(0, -1, 0, -1, 0, 4.37114e-08, -4.37114e-08, 0, -1, -0.0134822, 0.134096, 0.00411341)
 max_value = 8
 distance_range = 0.17
 
-[node name="Bar" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/X_Slider"]
+[node name="Bar" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/X_Slider" unique_id=1899067073]
 transform = Transform3D(-4.37114e-08, -1, 0, 0, 0, 1, -1, 4.37114e-08, 0, 0, -0.00493574, 0)
 material_override = ExtResource("10_4hre3")
 mesh = SubResource("BoxMesh_lj5pt")
 skeleton = NodePath("../../DialDisplay")
 
-[node name="Y_Slider" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" instance=ExtResource("25_jyn32")]
+[node name="Y_Slider" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" unique_id=2063578149 instance=ExtResource("25_jyn32")]
 transform = Transform3D(0, -1, 0, -1, 0, 4.37114e-08, -4.37114e-08, 0, -1, -0.0134822, 0.0637984, 0.00411341)
 max_value = 8
 distance_range = 0.17
 
-[node name="Bar" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/Y_Slider"]
+[node name="Bar" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector/Y_Slider" unique_id=416717001]
 transform = Transform3D(-4.37114e-08, -1, 0, 0, 0, 1, -1, 4.37114e-08, 0, 0, -0.00493574, 0)
 material_override = ExtResource("10_4hre3")
 mesh = SubResource("BoxMesh_lj5pt")
 skeleton = NodePath("../../DialDisplay")
 
-[node name="SECTOR" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector"]
+[node name="SECTOR" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Sector" unique_id=1932251351]
 transform = Transform3D(6.92099e-09, 0, -0.67678, 0, 0.627263, 0, 0.435468, 0, 1.07562e-08, -0.011686, 0.183292, 0.00679335)
 shaded = true
 texture_filter = 0
@@ -608,10 +608,10 @@ font = ExtResource("5_4hre3")
 font_size = 24
 outline_size = 2
 
-[node name="Depth" type="Node3D" parent="Inside/Controls/Middle_Panel/DrillControls"]
+[node name="Depth" type="Node3D" parent="Inside/Controls/Middle_Panel/DrillControls" unique_id=1881238706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00981379, 0.0316118, -0.373879)
 
-[node name="KM" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Depth"]
+[node name="KM" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Depth" unique_id=60978633]
 transform = Transform3D(2.97591e-09, 0, -0.291004, 0, 0.269713, 0, 0.187244, 0, 4.62499e-09, 0, 0.00302656, 0.110026)
 shaded = true
 texture_filter = 0
@@ -621,20 +621,20 @@ font = ExtResource("5_4hre3")
 font_size = 24
 outline_size = 2
 
-[node name="Depth_Dial" parent="Inside/Controls/Middle_Panel/DrillControls/Depth" instance=ExtResource("21_4i2jg")]
+[node name="Depth_Dial" parent="Inside/Controls/Middle_Panel/DrillControls/Depth" unique_id=1209646317 instance=ExtResource("21_4i2jg")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, -0.00197172, 7.77394e-05, -0.0478101)
 max_value = 25
 label_text = "Depth"
 
-[node name="Depth_Dial_Display" parent="Inside/Controls/Middle_Panel/DrillControls/Depth" node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
+[node name="Depth_Dial_Display" parent="Inside/Controls/Middle_Panel/DrillControls/Depth" unique_id=565098699 node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.00206816, 0.00115243, 0.0436364)
 target_dial = NodePath("../Depth_Dial")
 
-[node name="Drill_On_Off" type="Node3D" parent="Inside/Controls/Middle_Panel/DrillControls"]
+[node name="Drill_On_Off" type="Node3D" parent="Inside/Controls/Middle_Panel/DrillControls" unique_id=321816314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.314216, -0.362822)
 script = SubResource("GDScript_2eydq")
 
-[node name="DRILL" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off"]
+[node name="DRILL" type="Label3D" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" unique_id=1265118021]
 transform = Transform3D(6.92099e-09, 0, -0.67678, 0, 0.627263, 0, 0.435468, 0, 1.07562e-08, -0.011686, 0.282133, 0.00679336)
 shaded = true
 texture_filter = 0
@@ -645,50 +645,50 @@ font = ExtResource("5_4hre3")
 font_size = 24
 outline_size = 2
 
-[node name="Backing" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off"]
+[node name="Backing" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" unique_id=1111901149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.158851, 0)
 material_override = ExtResource("21_w317b")
 mesh = SubResource("BoxMesh_2eydq")
 
-[node name="Button" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" instance=ExtResource("20_sm4lt")]
+[node name="Button" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" unique_id=880947057 instance=ExtResource("20_sm4lt")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.00562555, 0.159214, -0.000865029)
 
-[node name="Indicator_On" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" instance=ExtResource("19_6klxa")]
+[node name="Indicator_On" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" unique_id=947345848 instance=ExtResource("19_6klxa")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, -0.0150371, 0.102373, -0.0281945)
 
-[node name="Indicator_Off" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" instance=ExtResource("19_6klxa")]
+[node name="Indicator_Off" parent="Inside/Controls/Middle_Panel/DrillControls/Drill_On_Off" unique_id=1998819345 instance=ExtResource("19_6klxa")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, -0.015, 0.102, 0.028)
 on = true
 colour = Color(1, 0, 0, 1)
 
-[node name="Sensors" type="Node3D" parent="Inside/Controls/Middle_Panel"]
+[node name="Sensors" type="Node3D" parent="Inside/Controls/Middle_Panel" unique_id=1669990949]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0115614, -0.312305, -0.19508)
 
-[node name="Frequency_Dial" parent="Inside/Controls/Middle_Panel/Sensors" instance=ExtResource("21_4i2jg")]
+[node name="Frequency_Dial" parent="Inside/Controls/Middle_Panel/Sensors" unique_id=546110893 instance=ExtResource("21_4i2jg")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, 0.0013504, 0.196474, 0.150289)
 label_text = "Freq"
 
-[node name="Amplitude_Dial" parent="Inside/Controls/Middle_Panel/Sensors" instance=ExtResource("21_4i2jg")]
+[node name="Amplitude_Dial" parent="Inside/Controls/Middle_Panel/Sensors" unique_id=2135662990 instance=ExtResource("21_4i2jg")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, 0.0013504, 0.096474, 0.150289)
 label_text = "Amp"
 
-[node name="Frequency_Dial_Display" parent="Inside/Controls/Middle_Panel/Sensors" node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
+[node name="Frequency_Dial_Display" parent="Inside/Controls/Middle_Panel/Sensors" unique_id=1767875812 node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.00208652, 0.196474, 0.230017)
 target_dial = NodePath("../Frequency_Dial")
 
-[node name="Amplitude_Dial_Display" parent="Inside/Controls/Middle_Panel/Sensors" node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
+[node name="Amplitude_Dial_Display" parent="Inside/Controls/Middle_Panel/Sensors" unique_id=2124988825 node_paths=PackedStringArray("target_dial") instance=ExtResource("20_xmwdf")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.00216687, 0.0967683, 0.229578)
 target_dial = NodePath("../Amplitude_Dial")
 
-[node name="SignalDisplay" parent="Inside/Controls/Middle_Panel/Sensors" node_paths=PackedStringArray("freq_dial", "amp_dial") instance=ExtResource("19_iw37t")]
+[node name="SignalDisplay" parent="Inside/Controls/Middle_Panel/Sensors" unique_id=1431951878 node_paths=PackedStringArray("freq_dial", "amp_dial") instance=ExtResource("19_iw37t")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.0163898, 0.145324, 0.379394)
 freq_dial = NodePath("../Frequency_Dial")
 amp_dial = NodePath("../Amplitude_Dial")
 
-[node name="Scanner" type="Node3D" parent="Inside/Controls/Middle_Panel"]
+[node name="Scanner" type="Node3D" parent="Inside/Controls/Middle_Panel" unique_id=1569280083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0968045, 0.103778)
 
-[node name="SCANNER" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner"]
+[node name="SCANNER" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner" unique_id=1527146252]
 transform = Transform3D(6.92099e-09, 0, -0.67678, 0, 0.627263, 0, 0.435468, 0, 1.07562e-08, -0.0153104, 0.167589, 0.0124384)
 shaded = true
 texture_filter = 0
@@ -698,20 +698,20 @@ font = ExtResource("5_4hre3")
 font_size = 24
 outline_size = 2
 
-[node name="Backing" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/Scanner"]
+[node name="Backing" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/Scanner" unique_id=1872795383]
 transform = Transform3D(1.35726, 0, 0, 0, 1.35726, 0, 0, 0, 1.35726, 0.010327, -0.00665727, 0.0161143)
 material_override = ExtResource("10_4hre3")
 mesh = SubResource("BoxMesh_sm4lt")
 
-[node name="Screen" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/Scanner/Backing"]
+[node name="Screen" type="MeshInstance3D" parent="Inside/Controls/Middle_Panel/Scanner/Backing" unique_id=322935040]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.0243649, 0, 0)
 material_override = SubResource("StandardMaterial3D_2eydq")
 mesh = SubResource("QuadMesh_sm4lt")
 
-[node name="Button" parent="Inside/Controls/Middle_Panel/Scanner" instance=ExtResource("22_jyn32")]
+[node name="Button" parent="Inside/Controls/Middle_Panel/Scanner" unique_id=240774830 instance=ExtResource("22_jyn32")]
 transform = Transform3D(0, 0, -1.38765, 0, 3.60421, 0, 3.60421, 0, 0, -0.0122019, 0.0068779, 0.321022)
 
-[node name="Scan" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Button"]
+[node name="Scan" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Button" unique_id=1086198984]
 transform = Transform3D(0.0453883, 0, 1.12111e-09, 0, 0.0653788, 0, -7.21368e-10, 0, 0.07054, -0.000252657, 0.0199543, -0.00013645)
 shaded = true
 texture_filter = 0
@@ -722,32 +722,32 @@ font = ExtResource("5_4hre3")
 font_size = 24
 outline_size = 2
 
-[node name="Indicators" type="Node3D" parent="Inside/Controls/Middle_Panel/Scanner"]
+[node name="Indicators" type="Node3D" parent="Inside/Controls/Middle_Panel/Scanner" unique_id=1387545632]
 script = SubResource("GDScript_lkl8j")
 
-[node name="ScanNotReadyIndicator" parent="Inside/Controls/Middle_Panel/Scanner/Indicators" instance=ExtResource("19_6klxa")]
+[node name="ScanNotReadyIndicator" parent="Inside/Controls/Middle_Panel/Scanner/Indicators" unique_id=2012862550 instance=ExtResource("19_6klxa")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, -0.0114834, -0.0597799, 0.291595)
 on = true
 colour = Color(1, 0, 0, 1)
 
-[node name="ScanHalfReadyIndicator" parent="Inside/Controls/Middle_Panel/Scanner/Indicators" instance=ExtResource("19_6klxa")]
+[node name="ScanHalfReadyIndicator" parent="Inside/Controls/Middle_Panel/Scanner/Indicators" unique_id=127503927 instance=ExtResource("19_6klxa")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, -0.0114834, -0.0597799, 0.319904)
 colour = Color(1, 1, 0, 1)
 
-[node name="ScanReadyIndicator" parent="Inside/Controls/Middle_Panel/Scanner/Indicators" instance=ExtResource("19_6klxa")]
+[node name="ScanReadyIndicator" parent="Inside/Controls/Middle_Panel/Scanner/Indicators" unique_id=581709009 instance=ExtResource("19_6klxa")]
 transform = Transform3D(0, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, 0, 0, -0.0114834, -0.0597799, 0.350111)
 
-[node name="Screen" type="Node3D" parent="Inside/Controls/Middle_Panel/Scanner" groups=["needs_power", "scanner"]]
+[node name="Screen" type="Node3D" parent="Inside/Controls/Middle_Panel/Scanner" unique_id=806907770 groups=["needs_power", "scanner"]]
 script = ExtResource("27_ify8f")
 
-[node name="Image" type="Sprite3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen"]
+[node name="Image" type="Sprite3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen" unique_id=1011060528]
 transform = Transform3D(-5.16926e-08, 0, -1.18259, -1.18256, -0.00728591, 5.16917e-08, -0.00728591, 1.18256, 3.18477e-10, -0.0230075, -0.0018181, 0.142402)
 modulate = Color(0.0862745, 1, 0.0784314, 1)
 pixel_size = 0.0003
 texture_filter = 0
 texture = ExtResource("27_sgksr")
 
-[node name="Title" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen"]
+[node name="Title" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen" unique_id=75849982]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.0230107, 0.104759, -0.191563)
 pixel_size = 0.0001
 double_sided = false
@@ -762,7 +762,7 @@ vertical_alignment = 0
 uppercase = true
 text_direction = 1
 
-[node name="Description" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen"]
+[node name="Description" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen" unique_id=1085326947]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.0230107, 0.078426, -0.191563)
 pixel_size = 0.0001
 double_sided = false
@@ -776,7 +776,7 @@ horizontal_alignment = 0
 vertical_alignment = 0
 text_direction = 1
 
-[node name="LOADING" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen"]
+[node name="LOADING" type="Label3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen" unique_id=2106557041]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.0230107, 0.0191253, -0.119119)
 visible = false
 pixel_size = 0.0001
@@ -791,54 +791,54 @@ horizontal_alignment = 0
 vertical_alignment = 0
 text_direction = 1
 
-[node name="ScanSound" type="AudioStreamPlayer3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen"]
+[node name="ScanSound" type="AudioStreamPlayer3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen" unique_id=1528207601]
 stream = ExtResource("42_jc562")
 volume_db = 4.624
 bus = &"Inside"
 
-[node name="ScanSound2" type="AudioStreamPlayer3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen"]
+[node name="ScanSound2" type="AudioStreamPlayer3D" parent="Inside/Controls/Middle_Panel/Scanner/Screen" unique_id=1154076740]
 stream = ExtResource("43_3xmon")
 volume_db = 4.624
 bus = &"Inside"
 
-[node name="Panels" type="Node3D" parent="Inside"]
+[node name="Panels" type="Node3D" parent="Inside" unique_id=1456928751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 
-[node name="Left Panel" type="Node3D" parent="Inside/Panels"]
+[node name="Left Panel" type="Node3D" parent="Inside/Panels" unique_id=236612902]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.5, 0, 0)
 
-[node name="Middle Panel" type="MeshInstance3D" parent="Inside/Panels/Left Panel"]
+[node name="Middle Panel" type="MeshInstance3D" parent="Inside/Panels/Left Panel" unique_id=254276179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.557151, -5.96046e-08)
 material_override = ExtResource("26_lj5pt")
 mesh = SubResource("QuadMesh_6klxa")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_85ksa")
 
-[node name="Middle Panel2" type="MeshInstance3D" parent="Inside/Panels/Left Panel"]
+[node name="Middle Panel2" type="MeshInstance3D" parent="Inside/Panels/Left Panel" unique_id=497967965]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.548306, -5.96046e-08)
 material_override = ExtResource("26_lj5pt")
 mesh = SubResource("QuadMesh_6klxa")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_85ksa")
 
-[node name="window_panel" parent="Inside/Panels/Left Panel" instance=ExtResource("3_icwx8")]
+[node name="window_panel" parent="Inside/Panels/Left Panel" unique_id=1636180185 instance=ExtResource("3_icwx8")]
 transform = Transform3D(-4.78748e-17, -1.39002e-08, -0.318, -0.318, -1.39002e-08, 6.55473e-16, -1.39002e-08, 0.318, -1.39002e-08, -0.5, 0, 0)
 
-[node name="Far Left Panel" type="MeshInstance3D" parent="Inside/Panels/Left Panel"]
+[node name="Far Left Panel" type="MeshInstance3D" parent="Inside/Panels/Left Panel" unique_id=2007204063]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -1.35355, 0, 0.353553)
 material_override = ExtResource("26_lj5pt")
 mesh = SubResource("QuadMesh_6bv3h")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_7hykl")
 
-[node name="Middle Panel" type="Node3D" parent="Inside/Panels"]
+[node name="Middle Panel" type="Node3D" parent="Inside/Panels" unique_id=311756941]
 
-[node name="Middle Panel" type="MeshInstance3D" parent="Inside/Panels/Middle Panel"]
+[node name="Middle Panel" type="MeshInstance3D" parent="Inside/Panels/Middle Panel" unique_id=105901569]
 material_override = ExtResource("26_lkl8j")
 mesh = SubResource("QuadMesh_6bv3h")
 surface_material_override/0 = SubResource("StandardMaterial3D_85ksa")
 
-[node name="Emergency Light2" type="SpotLight3D" parent="Inside/Panels/Middle Panel"]
+[node name="Emergency Light2" type="SpotLight3D" parent="Inside/Panels/Middle Panel" unique_id=491688428]
 transform = Transform3D(1, 4.2385e-08, -1.06865e-08, 0, 0.244478, 0.969655, 4.37114e-08, -0.969655, 0.244478, 0.0628431, 0.765332, 0.212238)
 light_color = Color(1, 0, 0, 1)
 light_energy = 0.1
@@ -848,7 +848,7 @@ default_brightness = 0.1
 flicker_amp_sin = 0.005
 flicker_amp_cos = 0.01
 
-[node name="Emergency Light3" type="SpotLight3D" parent="Inside/Panels/Middle Panel"]
+[node name="Emergency Light3" type="SpotLight3D" parent="Inside/Panels/Middle Panel" unique_id=146378207]
 transform = Transform3D(0.691475, 0.700479, -0.176611, 0, 0.244478, 0.969655, 0.7224, -0.670492, 0.169051, 0.852683, 0.765332, 0.508272)
 light_color = Color(1, 0, 0, 1)
 light_energy = 0.1
@@ -858,42 +858,42 @@ default_brightness = 0.1
 flicker_amp_sin = 0.005
 flicker_amp_cos = 0.01
 
-[node name="Right Panel" type="Node3D" parent="Inside/Panels"]
+[node name="Right Panel" type="Node3D" parent="Inside/Panels" unique_id=346522959]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0.5, 0, 0)
 
-[node name="Right Panel" type="MeshInstance3D" parent="Inside/Panels/Right Panel"]
+[node name="Right Panel" type="MeshInstance3D" parent="Inside/Panels/Right Panel" unique_id=891571315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
 material_override = ExtResource("26_lj5pt")
 mesh = SubResource("QuadMesh_6bv3h")
 surface_material_override/0 = SubResource("StandardMaterial3D_85ksa")
 
-[node name="Far Right panel" type="MeshInstance3D" parent="Inside/Panels/Right Panel"]
+[node name="Far Right panel" type="MeshInstance3D" parent="Inside/Panels/Right Panel" unique_id=961784261]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 1.56746, 0, 0.56746)
 material_override = ExtResource("26_lj5pt")
 mesh = SubResource("QuadMesh_6bv3h")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_85ksa")
 
-[node name="Far Right panel2" type="MeshInstance3D" parent="Inside/Panels/Right Panel"]
+[node name="Far Right panel2" type="MeshInstance3D" parent="Inside/Panels/Right Panel" unique_id=1478132321]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 1.10112, 0.522958, 0.101121)
 material_override = ExtResource("26_lj5pt")
 mesh = SubResource("QuadMesh_g6r7p")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_85ksa")
 
-[node name="Far Right panel3" type="MeshInstance3D" parent="Inside/Panels/Right Panel"]
+[node name="Far Right panel3" type="MeshInstance3D" parent="Inside/Panels/Right Panel" unique_id=355225799]
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 1.10112, -0.532581, 0.101121)
 material_override = ExtResource("26_lj5pt")
 mesh = SubResource("QuadMesh_g6r7p")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_85ksa")
 
-[node name="Vent" type="Node3D" parent="Inside"]
+[node name="Vent" type="Node3D" parent="Inside" unique_id=1663441530]
 
-[node name="vent" parent="Inside/Vent" instance=ExtResource("62_g6r7p")]
+[node name="vent" parent="Inside/Vent" unique_id=1312930610 instance=ExtResource("62_g6r7p")]
 transform = Transform3D(-0.159165, 0, 3.72529e-09, 0, 0.159165, 0, -3.72529e-09, 0, -0.159165, 1.33467, 0, 0.151579)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Inside/Vent"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Inside/Vent" unique_id=1377647837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5618, 0, 0.149658)
 light_color = Color(0.784314, 1, 1, 1)
 light_energy = 0.05
@@ -903,17 +903,17 @@ default_brightness = 0.01
 flicker_amp_sin = 0.001
 flicker_amp_cos = 0.001
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Inside/Vent"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Inside/Vent" unique_id=350752753]
 transform = Transform3D(0.0108412, 0, 0, 0, 0.0108412, 0, 0, 0, 0.0108412, 1.25444, 0.0391114, 0.127215)
 material_override = SubResource("StandardMaterial3D_g6r7p")
 mesh = SubResource("SphereMesh_fm2wn")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Inside/Vent"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Inside/Vent" unique_id=573076281]
 transform = Transform3D(0.0108412, 0, 0, 0, 0.0108412, 0, 0, 0, 0.0108412, 1.25444, 0.0391114, 0.169037)
 material_override = SubResource("StandardMaterial3D_g6r7p")
 mesh = SubResource("SphereMesh_fm2wn")
 
-[node name="Editor Light" type="DirectionalLight3D" parent="."]
+[node name="Editor Light" type="DirectionalLight3D" parent="." unique_id=1300021269]
 visible = false
 editor_only = true
 
